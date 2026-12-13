@@ -40,7 +40,7 @@ export function CredentialsPanel() {
       <Alert>
         <Shield aria-hidden="true" />
         <AlertTitle>Never paste a secret into a chat, source file, or browser form.</AlertTitle>
-        <AlertDescription>Use GitHub Actions secrets for automation credentials and Vercel environment variables for the private connection from this console to your KESHO API.</AlertDescription>
+        <AlertDescription>Use GitHub Actions secrets for automation credentials and Vercel environment variables for the server-side connection from this console to the Neon AI Gateway.</AlertDescription>
       </Alert>
       <Alert variant="destructive">
         <Shield aria-hidden="true" />
@@ -86,12 +86,13 @@ export function CredentialsPanel() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Console → KESHO API</CardTitle>
-          <CardDescription>These two values configure the server-side proxy. They are read only by Next.js route handlers—not sent to the browser.</CardDescription>
+          <CardTitle>Console → Neon AI Gateway</CardTitle>
+          <CardDescription>These values configure the server-side AI connection. They are read only by Next.js route handlers and are never sent to the browser.</CardDescription>
         </CardHeader>
         <CardContent>
-          <SecretRow name="KESHO_API_URL" location="Vercel → Settings → Environment Variables" detail="HTTPS address of the hosted KESHO model service, reachable from Vercel. Do not use localhost for a deployed app." />
-          <SecretRow name="KESHO_API_TOKEN" location="Vercel + KESHO API host" detail="Create a long random token. Add it as a sensitive Vercel environment variable and set the same value on the API host. The API rejects missing or incorrect bearer tokens." />
+          <SecretRow name="NEON_AI_GATEWAY_BASE_URL" location="Vercel → Settings → Environment Variables" detail="HTTPS base URL for the OpenAI-compatible Neon AI Gateway. Use the gateway API base URL, including /v1 when required by your gateway." />
+          <SecretRow name="NEON_AI_GATEWAY_TOKEN" location="Vercel → Settings → Environment Variables" detail="Gateway bearer token. Keep it as a sensitive server-only variable; it is never exposed to the browser." />
+          <SecretRow name="NEON_AI_GATEWAY_MODEL" location="Optional Vercel environment variable" detail="Optional model identifier. Defaults to openai/gpt-4.1-mini." />
           <SecretRow name="BETTER_AUTH_SECRET" location="Vercel environment variables" detail="Random session-signing secret (32+ characters). Keep it server-side and never commit it. It is already configured for this project." />
           <SecretRow name="KESHO_ALLOWED_EMAILS" location="Vercel environment variables" detail="Comma-separated operator email allowlist. Only these addresses can register or access the console." />
           <SecretRow name="DATABASE_URL" location="Neon integration" detail="Injected by the connected Neon integration and used for Better Auth accounts and sessions. Do not duplicate it in source or expose it to the browser." />

@@ -41,8 +41,8 @@ export function OverviewPanel({
       {!connected && (
         <Alert>
           <CircleDashed aria-hidden="true" />
-          <AlertTitle>{health?.configured ? "Model endpoint is not responding" : "The model service is not connected yet"}</AlertTitle>
-          <AlertDescription>{health?.message ?? "Add KESHO_API_URL and a server-only KESHO_API_TOKEN to the Vercel environment, and configure the same token on your KESHO API host."}</AlertDescription>
+          <AlertTitle>{health?.configured ? "Neon AI Gateway is unavailable" : "Neon AI Gateway is not configured"}</AlertTitle>
+          <AlertDescription>{health?.message ?? "Add NEON_AI_GATEWAY_BASE_URL and NEON_AI_GATEWAY_TOKEN as server-only Vercel environment variables."}</AlertDescription>
         </Alert>
       )}
 
@@ -52,7 +52,7 @@ export function OverviewPanel({
             <CardDescription className="font-mono text-[10px] tracking-[0.15em]">MODEL SERVICE</CardDescription>
             <CardTitle className="mt-1 flex items-center gap-2 text-xl"><span className="size-2 rounded-full bg-foreground" aria-hidden="true" />{connected ? "Responding" : "Not connected"}</CardTitle>
           </CardHeader>
-          <CardContent><p className="text-xs leading-relaxed text-muted-foreground">{connected ? "Health check from the configured KESHO endpoint." : "No live model status is shown until the API endpoint is configured."}</p></CardContent>
+          <CardContent><p className="text-xs leading-relaxed text-muted-foreground">{connected ? "Gateway credentials are configured for server-side AI requests." : "No live model status is shown until the API endpoint is configured."}</p></CardContent>
         </Card>
         <Card>
           <CardHeader>
@@ -98,7 +98,7 @@ export function OverviewPanel({
           <CardContent className="flex flex-col gap-3">
             <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" /> Keep the heartbeat private signing key on your own device.</p>
             <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" /> Add automation tokens as per-repository GitHub Actions secrets.</p>
-            <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" /> Use an HTTPS KESHO API endpoint and keep its token server-side.</p>
+            <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" /> Keep the Neon AI Gateway URL and token server-side.</p>
             <Button variant="ghost" className="mt-1 w-fit px-0" onClick={() => onNavigate("credentials")}>
               Credential locations <ArrowUpRight data-icon="inline-end" />
             </Button>
