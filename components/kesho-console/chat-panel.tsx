@@ -47,7 +47,7 @@ export function ChatPanel({ health }: { health?: ServiceHealth }) {
       if (!response.ok) throw new Error(typeof body.error === "string" ? body.error : "KESHO could not answer this question.")
       setMessages((current) => current.map((message) => message.id === assistantId ? { ...message, content: body.answer, pending: false } : message))
     } catch (error) {
-      const message = error instanceof Error ? error.message : "The request failed. Check the KESHO service and try again."
+      const message = error instanceof Error ? error.message : "The request failed. Check the AI Gateway configuration and try again."
       setMessages((current) => current.map((item) => item.id === assistantId ? { ...item, content: message, pending: false, error: true } : item))
     } finally {
       setSending(false)
@@ -68,14 +68,14 @@ export function ChatPanel({ health }: { health?: ServiceHealth }) {
           <p className="font-mono text-[10px] tracking-[0.22em] text-muted-foreground">PRIVATE SERVER-SIDE PROXY</p>
           <h2 className="mt-2 text-3xl font-medium tracking-tight text-foreground">Ask your KESHO model.</h2>
         </div>
-        <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">Questions are sent to the configured model endpoint. This console does not save conversation history.</p>
+        <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">Questions are sent securely through the configured Neon AI Gateway. Conversation history stays in this browser session.</p>
       </div>
 
       {!connected && (
         <Alert>
           <CircleHelp aria-hidden="true" />
-          <AlertTitle>Connect the model service to start a conversation.</AlertTitle>
-          <AlertDescription>{health?.message ?? "Add KESHO_API_URL and KESHO_API_TOKEN to the Vercel environment. The API host must use the same token."}</AlertDescription>
+          <AlertTitle>Connect the AI Gateway to start a conversation.</AlertTitle>
+          <AlertDescription>{health?.message ?? "Add NEON_AI_GATEWAY_BASE_URL and NEON_AI_GATEWAY_TOKEN to the Vercel environment."}</AlertDescription>
         </Alert>
       )}
 
