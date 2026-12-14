@@ -26,9 +26,12 @@ export async function POST(req: Request) {
       cache: "no-store",
       signal: AbortSignal.timeout(290_000),
     })
-    const data = await res.json().catch(() => null)
-    if (!res.ok || !data) return fail(data?.error ?? "The engineering service returned an error.", 502)
-    return NextResponse.json(data, { headers: noStore })
+    if (!res.ok) {
+      const data = await res.json().catch(() => null)
+      return fail(data?.error ?? "The engineering service returned an error.", res.status === 429 ? 429 : 502)
+    }
+    // Stream the result through: reports can exceed the size limit for buffered responses.
+    return new Response(res.body, { headers: { ...noStore, "Content-Type": "application/json" } })
   } catch {
     return fail("Could not reach the engineering service. It may be waking up; try again in a minute.", 502)
   }
