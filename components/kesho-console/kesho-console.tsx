@@ -6,6 +6,7 @@ import { ConsoleHeader, type ServiceHealth } from "./console-header"
 import { ConsoleSidebar, type ConsoleView } from "./console-sidebar"
 import { ChatPanel } from "./chat-panel"
 import { CredentialsPanel } from "./credentials-panel"
+import { EngineeringPanel } from "./engineering-panel"
 import { OverviewPanel } from "./overview-panel"
 import { SystemsPanel } from "./systems-panel"
 
@@ -31,6 +32,7 @@ export function KeshoConsole({ userEmail }: { userEmail: string }) {
         <div className="px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
           {activeView === "overview" && <OverviewPanel health={health} onNavigate={setActiveView} />}
           {activeView === "chat" && <ChatPanel health={health} />}
+          {activeView === "engineering" && <EngineeringPanel />}
           {activeView === "systems" && <SystemsPanel />}
           {activeView === "credentials" && <CredentialsPanel />}
         </div>

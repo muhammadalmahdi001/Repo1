@@ -4,6 +4,7 @@ import Image from "next/image"
 import {
   Activity,
   BookOpenCheck,
+  DraftingCompass,
   LayoutDashboard,
   MessageSquareText,
   ShieldCheck,
@@ -11,11 +12,12 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-export type ConsoleView = "overview" | "chat" | "systems" | "credentials"
+export type ConsoleView = "overview" | "chat" | "engineering" | "systems" | "credentials"
 
 const navigation: { id: ConsoleView; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "chat", label: "Ask KESHO", icon: MessageSquareText },
+  { id: "engineering", label: "Engineering", icon: DraftingCompass },
   { id: "systems", label: "Safety & systems", icon: ShieldCheck },
   { id: "credentials", label: "Credentials", icon: BookOpenCheck },
 ]

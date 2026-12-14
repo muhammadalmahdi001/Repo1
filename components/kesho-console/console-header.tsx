@@ -7,6 +7,7 @@ import type { ConsoleView } from "./console-sidebar"
 const pageTitles: Record<ConsoleView, { title: string; eyebrow: string }> = {
   overview: { title: "Overview", eyebrow: "SYSTEM SNAPSHOT" },
   chat: { title: "Ask KESHO", eyebrow: "MODEL INTERFACE" },
+  engineering: { title: "Engineering", eyebrow: "DRAWING & SIMULATION" },
   systems: { title: "Safety & systems", eyebrow: "GOVERNANCE" },
   credentials: { title: "Credentials", eyebrow: "SECURE CONFIGURATION" },
 }
